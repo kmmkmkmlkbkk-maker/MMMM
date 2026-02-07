@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دلفري محمود | 07702021548</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;800&display=swap');
+
+        :root {
+            --soft-bg: #f4f7fa;
+            --soft-shadow: 12px 12px 24px #d1d9e6, -12px -12px 24px #ffffff;
+            --inner-shadow: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
+            --accent-blue: #007aff;
+            --whatsapp-green: #25D366;
+        }
+
+        .dark-mode {
+            --soft-bg: #1a1b1e;
+            --soft-shadow: 8px 8px 16px #121315, -8px -8px 16px #222327;
+            --inner-shadow: inset 4px 4px 8px #121315, inset -4px -4px 8px #222327;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--soft-bg);
+            color: #333;
+            transition: background 0.5s ease;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .dark-mode body { color: #eee; }
+
+        .soft-card {
+            background: var(--soft-bg);
+            border-radius: 30px;
+            box-shadow: var(--soft-shadow);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .soft-card:active {
+            box-shadow: var(--inner-shadow);
+            transform: scale(0.96);
+        }
+
+        .soft-btn {
+            background: var(--soft-bg);
+            box-shadow: var(--soft-shadow);
+            border-radius: 20px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .soft-btn:active {
+            box-shadow: var(--inner-shadow);
+            transform: scale(0.92);
+        }
+
+        .bike-hero {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        .category-item.active {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 122, 255, 0.4);
+        }
+
+        .wa-badge {
+            background: var(--whatsapp-green);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .sidebar {
+            backdrop-filter: blur(30px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .dark-mode .sidebar { background: rgba(26, 27, 30, 0.9); }
+
+        .tap-effect {
+            position: absolute;
+            background: rgba(0, 122, 255, 0.15);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Loader -->
+    <div id="intro" class="fixed inset-0 z-[100] bg-[#f4f7fa] dark:bg-black flex items-center justify-center transition-opacity duration-1000">
+        <div class="text-center">
+            <img src="https://c.top4top.io/p_3689bzupf0.png" class="bike-hero mb-4" alt="دلفري">
+            <h1 class="text-3xl font-black">دلفري محمود</h1>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center">
+        <div class="soft-btn px-6 py-3 font-bold text-lg">دلفري محمود</div>
+        <div class="flex gap-4">
+            <button onclick="toggleTheme()" class="soft-btn w-12 h-12">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="relative cursor-pointer soft-btn w-12 h-12 text-green-500" onclick="toggleCart()">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 wa-badge w-6 h-6 rounded-full text-white text-[10px] flex items-center justify-center font-black">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="pt-40 pb-12 px-8 max-w-5xl mx-auto text-center">
+        <div class="flex justify-center mb-8">
+            <img src="https://c.top4top.io/p_3689bzupf0.png" class="bike-hero" alt="دلفري محمود">
+        </div>
+        <h1 class="text-5xl font-black mb-4 text-blue-600">دلفري محمود</h1>
+        <p class="text-gray-400 text-lg font-medium">الأسرع في كركوك.. طعامك بأمان وسرعة خيالية.</p>
+    </header>
+
+    <!-- Categories Tabs -->
+    <div class="sticky top-0 z-40 py-6 overflow-x-auto no-scrollbar">
+        <div class="flex gap-4 px-8 max-w-5xl mx-auto">
+            <div class="category-item active soft-btn px-8 py-3 rounded-full cursor-pointer font-bold whitespace-nowrap" onclick="filterMenu('all', this)">الكل</div>
+            <div class="category-item soft-btn px-8 py-3 rounded-full cursor-pointer font-bold whitespace-nowrap" onclick="filterMenu('grill', this)">المشويات</div>
+            <div class="category-item soft-btn px-8 py-3 rounded-full cursor-pointer font-bold whitespace-nowrap" onclick="filterMenu('trays', this)">الصواني</div>
+            <div class="category-item soft-btn px-8 py-3 rounded-full cursor-pointer font-bold whitespace-nowrap" onclick="filterMenu('drinks', this)">المشروبات</div>
+        </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <main class="max-w-6xl mx-auto px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="menu-grid"></main>
+
+    <!-- WhatsApp Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-[-100%] w-full md:w-[450px] sidebar z-[60] shadow-2xl transition-all duration-700 flex flex-col p-8">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-3xl font-black">قائمة طلباتك</h2>
+            <button onclick="toggleCart()" class="soft-btn w-12 h-12 text-2xl">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto space-y-6 no-scrollbar"></div>
+        
+        <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+            <div class="flex justify-between text-xl mb-2 opacity-70">
+                <span>سعر الطعام</span>
+                <span id="subtotal-val">0 د.ع</span>
+            </div>
+            <div class="flex justify-between text-blue-500 font-bold mb-6 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-2xl">
+                <span>التوصيل</span>
+                <span>2,500 د.ع (تفاوض حسب المنطقة)</span>
+            </div>
+            <div class="flex justify-between text-3xl font-black mb-10">
+                <span>الإجمالي</span>
+                <span id="total-val">0 د.ع</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-500 text-white py-6 rounded-3xl font-bold text-xl flex items-center justify-center gap-4 hover:bg-green-600 transition shadow-xl active:scale-95">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                أرسل الطلب واتساب
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: "كيلو كباب لحم (16 شيش)", price: 20000, cat: 'grill' },
+            { id: 2, name: "كيلو كباب دجاج (16 شيش)", price: 9000, cat: 'grill' },
+            { id: 3, name: "كيلو تكة دجاج (8 شيش)", price: 12000, cat: 'grill' },
+            { id: 4, name: "أجنحة (20 قطعة)", price: 8000, cat: 'grill' },
+            { id: 5, name: "دجاج محشي", price: 7000, cat: 'trays' },
+            { id: 6, name: "دجاج فحم", price: 7000, cat: 'grill' },
+            { id: 7, name: "صينية غداء (12 الف)", price: 12000, cat: 'trays' },
+            { id: 8, name: "صينية وسط (17 الف)", price: 17000, cat: 'trays' },
+            { id: 9, name: "صينية ملكي (22 الف)", price: 22000, cat: 'trays' },
+            { id: 10, name: "بيبسي عائلي", price: 1250, cat: 'drinks' },
+            { id: 11, name: "بيبسي علبة / ماء", price: 250, cat: 'drinks' }
+        ];
+
+        let cart = [], deliveryFee = 2500;
+        const whatsappNumber = "9647702021548";
+
+        window.onload = () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro');
+                intro.style.opacity = '0';
+                setTimeout(() => intro.style.display = 'none', 1000);
+            }, 1500);
+            renderMenu();
+            
+            document.body.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.classList.add('tap-effect');
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        };
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+            menuItems.forEach(item => {
+                if(filter === 'all' || item.cat === filter) {
+                    const card = document.createElement('div');
+                    card.className = 'soft-card p-8 flex flex-col justify-between';
+                    card.innerHTML = `
+                        <div>
+                            <h3 class="text-2xl font-black mb-3">${item.name}</h3>
+                            <p class="text-blue-600 font-bold text-xl mb-6">${item.price.toLocaleString()} د.ع</p>
+                        </div>
+                        <button onclick="addToCart(${item.id})" class="soft-btn py-4 w-full font-bold text-lg hover:text-blue-500">
+                            أضف للطلب +
+                        </button>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.category-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(cat);
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const exists = cart.find(i => i.id === id);
+            exists ? exists.qty++ : cart.push({...item, qty: 1});
+            renderCart();
+            
+            const badge = document.getElementById('cart-count');
+            badge.style.transform = 'scale(1.4)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 200);
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.style.right = sidebar.style.right === '0px' ? '-100%' : '0px';
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            let subtotal = 0, count = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.qty;
+                count += item.qty;
+                container.innerHTML += `
+                    <div class="soft-card p-5 flex justify-between items-center bg-white/50">
+                        <div class="flex-1">
+                            <div class="font-bold text-lg">${item.name}</div>
+                            <div class="opacity-50">${item.price.toLocaleString()} x ${item.qty}</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button onclick="updateQty(${item.id}, -1)" class="soft-btn w-10 h-10">-</button>
+                            <span class="font-bold">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="soft-btn w-10 h-10">+</button>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('subtotal-val').innerText = subtotal.toLocaleString() + " د.ع";
+            document.getElementById('total-val').innerText = (subtotal + deliveryFee).toLocaleString() + " د.ع";
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            item.qty += delta;
+            if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            renderCart();
+        }
+
+        function checkout() {
+            if(cart.length === 0) return;
+            let subtotal = 0;
+            let list = cart.map(i => { 
+                subtotal += i.price * i.qty; 
+                return `🔹 ${i.name} (العدد: ${i.qty})`; 
+            }).join('\n');
+            
+            let msg = `*طلب دلفري جديد - محمود 🛵*\n\n${list}\n\n*سعر الأكل:* ${subtotal.toLocaleString()} د.ع\n*التوصيل:* 2,500 د.ع\n*الإجمالي:* ${(subtotal + deliveryFee).toLocaleString()} د.ع\n\n_ملاحظة: السعر قابل للتفاوض حسب المنطقة._\n\n*الرجاء إرسال الموقع أو العنوان هنا 👇*`;
+            
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
